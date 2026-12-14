@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "36a7567fb1239290c40fe7e376aae63e201b2d1b64ea6908943f1b2102ce82d8",
       "source": {
-        "revision": "ed229eefea9063db24d7f17066c0f41512b84e82",
+        "revision": "7c1501fa0c6dd7ab2428cf7e294f6e10dc38484b",
         "path": "README.md",
-        "sha256": "0a6e0d078058d4507e1cbb3ae394dc2cb7f0e1f1ba4fb3e7f3dac10c789b49c9",
+        "sha256": "24da46d961ac252618aa3cb2f262ce07171a85cfc45552ad9c34f7c341f97369",
         "authors": [
           "Thomas F. Bloom"
         ],
