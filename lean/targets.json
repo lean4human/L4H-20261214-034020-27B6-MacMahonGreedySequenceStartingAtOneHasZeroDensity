@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "36a7567fb1239290c40fe7e376aae63e201b2d1b64ea6908943f1b2102ce82d8",
-      "source": {
-        "revision": "9a6107179ad7f20fe0771ddd61c2bf21b2b47879",
-        "path": "README.md",
-        "sha256": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Matematikai Lapok, printed page 9, the first limit in equation (2). The later neutral wording appears in the opening paragraph of Erdős Problem 359.",
-        "prior_credit": "Percy A. MacMahon introduced the sequence. George E. Andrews studied it and proposed a sharper asymptotic. Paul Erdős explicitly stated the first limit as a conjecture. Erdős and Ronald L. Graham recorded the broader density and growth questions in their 1980 monograph. Thomas F. Bloom compiled the later wording in Erdős Problem 359."
-      },
       "reading": {
         "en": {
           "statement": "Does the set of terms of this sequence have natural density zero? Equivalently, does the following limit hold?\n\n$$\\lim_{k\\to\\infty}\\frac{a_k}{k}=+\\infty$$",
@@ -35,7 +23,43 @@
           "title": "从一开始的麦克马洪贪心数列的自然密度为零吗？",
           "value": "把首项为一的贪心数列的自然密度问题写成增长极限，考察数列的项和对应序号之比是否趋于正无穷。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "允许单项段及截止到当前项的段。逆序端点给空段，和零自然由候选的严格正性排除。零索引处的值对 atTop 无影响。",
+        "correspondence": {
+          "conclusion": "Tendsto 的两个 atTop 分别作用于自然数索引与实数商。对每个实数界，商在充分大的索引处都至少达到该界。否证需有一个实数界，使任意远处仍出现小于该界的商。",
+          "correspondence": "计数 N(x) 在 a_n≤x<a_(n+1) 恰为 n，N(x)/x≤n/a_n 且在 x=a_n 达到。故零密度等价于 n/a_n→0，亦等价于 a_n/n→+∞。索引换位引入的正乘因子趋于一。",
+          "definitions": "Lean 从零编号，A(j) 对应 a_(j+1)。每步取大于当前项、未由任何已出现非空连续段表示的最小自然数。",
+          "hypotheses": "闭合命题量化 A:ℕ→ℕ，要求 A 0=1、严格递增，并在每个自然数索引要求其后继满足同一贪心规则。求和端点在候选 m 的谓词内约束到当前前缀。",
+          "reviewer": "site-review-wbi_qKCOABiwCOg4zUjNJ-dqMK_v1pWZ7ccUPhPlvJo",
+          "scope": "本条固定首项为一并审查零自然密度。E359 的第二个极限、一般首项的密度、放宽贪心后的数列和 Andrews 的精确渐近均为不同问题。",
+          "source_statement": "保罗·埃尔德什署名的期刊印本第 9 页将 m_n/n 趋于正无穷列在较弱猜想式（2）的首位。2025-12-28 固定 E359 正文第二段以首项为一复述同一问句。https://real-j.mtak.hu/9378/1/MTA_MatematikaiLapok_1978-1982.pdf#page=11 https://www.erdosproblems.com/359#neutral"
+        },
+        "dependencies": "目标只导入 Mathlib。Formal Conjectures 的固定定义和命题提供对照声明，正向结论由 parts.i 给出，证明体是 sorry。本站验收依赖同一固定提交的必需 CI 与同次运行产物。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/359.lean#L34-L44",
+        "domains": "A、步号、候选及端点都是自然数。首项和严格递增给出正整数值。参与极限时将项与索引转成实数再作除法。",
+        "evidence": {
+          "audit_sha256": "5b50dabc47c59507cbb00a2e44e46b6df5360e835ff646b4d3bd66419d23fe40",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7856c6878ac5b67cebae8e06c0422c3ce4cacbebd952a831c4afd77a6a349cbf"
+        },
+        "nonvacuity": "每个有限前缀总和加一比当前项和每个段和都大。候选集合非空且有唯一最小元，逐步构造唯一无限序列。",
+        "preparer": "site-publication-9a6107179ad7f20fe0771ddd61c2bf21b2b47879",
+        "reviewer": "site-review-wbi_qKCOABiwCOg4zUjNJ-dqMK_v1pWZ7ccUPhPlvJo",
+        "source_sha256": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640",
+        "target_digest": "36a7567fb1239290c40fe7e376aae63e201b2d1b64ea6908943f1b2102ce82d8"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Matematikai Lapok, printed page 9, the first limit in equation (2). The later neutral wording appears in the opening paragraph of Erdős Problem 359.",
+        "path": "README.md",
+        "prior_credit": "Percy A. MacMahon introduced the sequence. George E. Andrews studied it and proposed a sharper asymptotic. Paul Erdős explicitly stated the first limit as a conjecture. Erdős and Ronald L. Graham recorded the broader density and growth questions in their 1980 monograph. Thomas F. Bloom compiled the later wording in Erdős Problem 359.",
+        "revision": "9a6107179ad7f20fe0771ddd61c2bf21b2b47879",
+        "sha256": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640"
+      },
+      "state": "ready",
+      "target_digest": "36a7567fb1239290c40fe7e376aae63e201b2d1b64ea6908943f1b2102ce82d8"
     }
   }
 }
