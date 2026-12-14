@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "索引零对应纸面首项一，仍参与前缀求和。可能出现在 ℕ 类型里的值零由首项和单调性排除。",
+      "clause": "positive-increasing-sequence",
+      "conclusion": "极限使用前件中的同一个 A。严格递增保证项集在每个有限区间中的计数有限，并给出无上界的项序列。",
+      "definitions": "用 A(j)=a_(j+1) 对应从零开始的 Lean 索引和从一开始的纸面索引。StrictMono 的严格序作用于所有先后索引。",
+      "dependencies": "自然数的序和 Mathlib 的 StrictMono 给出正性与顺序。固定上游定义 IsGoodFor 的参数取一时采用相同约束。",
+      "hypotheses": "由 A 0 = 1 及严格递增，对任意索引都有 A j ≥ 1，所以自然数值域与纸面正整数值域在前件下相符。",
+      "nonvacuity": "第一步选择二，其后每个有限前缀均可取总和加一作为候选，再取最小值，得到实际存在的无限递增数列。",
+      "quantifiers": "最外层的全称量词绑定定义在全部自然数上的 A。蕴含式只对满足同一构造的 A 要求极限，任意初项没有成为量化参数。",
+      "scope_and_credit": "麦克马洪构造是研究对象。E359 第二段把一般初项的问题专门化到一，1980 年专著第 59 页另询一般初项的密度。https://www.erdosproblems.com/359#neutral https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=55",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 j=0 时，唯一非空段是首项一，故二是第一步的最小合格候选。对一般 j，若当前项加一未被表示，即选它。",
+      "clause": "least-successor",
+      "conclusion": "上述覆盖说明对纸面正整数搜寻时，最小未表示值严格大于当前项。按同一前缀递推，原文的最小性与冻结稿的显式下界产生相同后继。",
+      "definitions": "IsLeast 同时要求 A(j+1) 属于候选集，以及 A(j+1) 小于或等于该集合每个元素。两条条件分别落实合格与贪心。",
+      "dependencies": "Mathlib 中的 IsLeast 分解为候选集成员资格和全体成员的下界。等价性使用正整数良序及前缀扩展保留所有已出现的段。",
+      "hypotheses": "候选必须大于 A j 并避开全部已出现连续段和。从一开始时，前缀里的旧项由单项段表示，每个被跳过的正整数在跳过之步已有表示并一直保留。",
+      "nonvacuity": "前缀的总和至少等于当前项，且上界涵盖所有连续段和。因此总和加一有效，自然数良序使每一步最小元存在且唯一。",
+      "quantifiers": "对每个 j∈ℕ 要求下一项最小，纸面步号是 j+1。该步的所有候选 m∈ℕ 和后续端点量词都依赖于当时的同一前缀。",
+      "scope_and_credit": "期刊第 9 页和专著第 94 页采用最小未表示整数的递推。E359 的递增序列用同一贪心规则，专著紧接着另讨论放宽最小性后的序列。https://real-j.mtak.hu/9378/1/MTA_MatematikaiLapok_1978-1982.pdf#page=11 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=90 https://www.erdosproblems.com/359#neutral",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点 a=b 和右端点 b=j 均允许。反序 a>b 时闭区间为空，空和为零，而正候选 m 总与零不同。",
+      "clause": "previous-consecutive-blocks",
+      "conclusion": "一个非空连续段表示即排除该候选。冻结式完整落实前缀范围内的连续性，没有引入跨空档选取或尚未生成的项。",
+      "definitions": "当 a≤b 时，Finset.Icc a b 是包含两端的连续自然数索引，包含条件等价于 b≤j。纸面端点为 a+1 和 b+1。",
+      "dependencies": "Mathlib 的 Icc/Iic 分别提供闭区间和已出现的自然数索引，Finset.sum 将 A 在该区间上逐项相加。固定上游求和记号表达同一运算。",
+      "hypotheses": "有效的非空段恰有纸面端点 1≤a+1≤b+1≤j+1。求和使用该段上每一个 A i，且只比较候选 m 与和是否相等。",
+      "nonvacuity": "前缀仅有有限多个有效区间，区间和允许重复。无论重复多少次，前缀总和加一都避开这些和以及空和。",
+      "quantifiers": "每步对任意候选 m 全称量化端点 a 和 b。仅当 Finset.Icc a b 包含于 Finset.Iic j 时，区间之和才产生一个不等式。",
+      "scope_and_credit": "中文的连续段端点范围与英文一致，重述麦克马洪递推。期刊后文另问仅要求避开段和的递增序列，其要求的范围更宽。https://real-j.mtak.hu/9378/1/MTA_MatematikaiLapok_1978-1982.pdf#page=11 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=90",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 在 Lean 实数除法中给零，atTop 忽略该初项。k≥1 时 A k/k 等于 a_(k+1)/(k+1) 乘 (k+1)/k，正乘因子趋于一，保留发散条件。",
+      "clause": "zero-density-and-positive-infinity",
+      "conclusion": "证明闭合命题回答自然密度为零。经典地证明其否定，需要一个满足全部前件的 A 及实阈值 R，使每个自然数下界 K 后仍有 k≥K 的商小于 R。",
+      "definitions": "令 N(x) 为不超过正整数 x 的项数。对 a_n≤x<a_(n+1) 有 N(x)=n，故 0≤N(x)/x≤n/a_n，并在 x=a_n 时取等。",
+      "dependencies": "Mathlib 的自然数 atTop、实数 atTop 以及实数强制转换共同表达全尾部实数阈值。E359 固定的 parts.i 给同方向声明，其证明体为 sorry。",
+      "hypotheses": "严格递增强制相邻区间上计数固定，并保证项无界。对正索引及正项取倒数，把 n/a_n 趋零等价转为 a_n/n 趋于正无穷。",
+      "nonvacuity": "前件确定唯一无限贪心序列。常数个或有限多个项无法决定极限，否证所要求的坏索引必须无界。",
+      "quantifiers": "Tendsto 展开为 ∀ R:ℝ, ∃ K:ℕ, ∀ k≥K, R≤(A k:ℝ)/k，在满足前件的任意 A 上成立。独立子问里的正实指数增量在本命题作用域之外。",
+      "scope_and_credit": "期刊式（2）第一式和 E359 首项为一段的第一式给同一目标。第二个极限约束超线性幂分母，Andrews 的精确渐近若成立会分别推出二者。https://real-j.mtak.hu/9378/1/MTA_MatematikaiLapok_1978-1982.pdf#page=11 https://www.erdosproblems.com/359#neutral",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7856c6878ac5b67cebae8e06c0422c3ce4cacbebd952a831c4afd77a6a349cbf",
+  "repository": "lean4human/L4H-20261214-034020-27B6-MacMahonGreedySequenceStartingAtOneHasZeroDensity",
+  "reviewer_operation": "site-review-wbi_qKCOABiwCOg4zUjNJ-dqMK_v1pWZ7ccUPhPlvJo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "期刊式（2）第一式、E359 首项为一段的第一个极限和冻结稿询问同一正向命题。以一开头的贪心规则可在每个有限前缀用总和加一找到候选，取最小元得唯一无限递增序列。纸面索引改成从零开始时，正索引处只多一个趋于一的正乘因子。计数在相邻项之间恒定，取相邻区间左端点可恢复序号除以项的比值。故证明闭合命题恰好肯定零密度，否证等价于在同一数列上找到固定实阈值以下的无界索引。专著第 59 页问一般首项，第 94–95 页还问整体增长及更宽的避连续和条件。冻结目标完整覆盖期刊第一式。https://real-j.mtak.hu/9378/1/MTA_MatematikaiLapok_1978-1982.pdf#page=11 https://www.erdosproblems.com/359#neutral https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=55 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=90",
+  "source_digest": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640",
+  "target_id": "proposition"
+}

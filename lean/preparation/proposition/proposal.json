@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_1<a_2<\\cdots$ be a sequence of positive integers with $a_1=1$.",
+      "id": "positive-increasing-sequence",
+      "lean_fragment": "∀ (A : ℕ → ℕ),\n  (A 0 = 1 ∧ StrictMono A ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\ge 1$, take $a_{k+1}$ to be the smallest integer greater than $a_k$ that cannot be written as $a_i+a_{i+1}+\\cdots+a_j$ for any $1\\le i\\le j\\le k$.",
+      "id": "least-successor",
+      "lean_fragment": "∀ j : ℕ, IsLeast\n      {m : ℕ | A j < m ∧\n        ∀ a b : ℕ, Finset.Icc a b ⊆ Finset.Iic j →\n          m ≠ Finset.sum (Finset.Icc a b) A}\n      (A (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "不能写成 $a_i+a_{i+1}+\\cdots+a_j$（其中 $1\\le i\\le j\\le k$）",
+      "id": "previous-consecutive-blocks",
+      "lean_fragment": "∀ a b : ℕ, Finset.Icc a b ⊆ Finset.Iic j →\n          m ≠ Finset.sum (Finset.Icc a b) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这个数列的项所组成的集合的自然密度为零吗？等价地，下面的极限成立吗？\n\n$$\\lim_{k\\to\\infty}\\frac{a_k}{k}=+\\infty$$",
+      "id": "zero-density-and-positive-infinity",
+      "lean_fragment": "Filter.Tendsto (fun k : ℕ => (A k : ℝ) / (k : ℝ)) Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9a6107179ad7f20fe0771ddd61c2bf21b2b47879",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation fixes the starting value and the least eligible successor after each finite prefix. It expresses zero natural density by asking whether the ratio of a term to its index eventually exceeds every real bound.",
+      "credit": "Percy A. MacMahon introduced the sequence. George E. Andrews studied it and conjectured a more precise growth law. Paul Erdős recorded the zero density conjecture in Matematikai Lapok. Erdős and Ronald L. Graham discussed the broader density and growth questions. Thomas F. Bloom compiled the later wording.",
+      "motivation": "How sparse are the integers selected by MacMahon’s greedy rule? Starting at one gives a specific sequence whose terms may occupy a vanishing proportion of the positive integers.",
+      "statement": "Does the set of terms of this sequence have natural density zero? Equivalently, does the following limit hold?\n\n$$\\lim_{k\\to\\infty}\\frac{a_k}{k}=+\\infty$$",
+      "title": "Does MacMahon’s greedy sequence starting at one have zero density?"
+    },
+    "zh": {
+      "contribution": "Lean 表述固定首项和每个有限前缀之后的最小合格后继，并用项与序号的比值最终超过任意实数界，表达自然密度为零。",
+      "credit": "珀西·麦克马洪引入数列。乔治·安德鲁斯研究其增长并提出更精确的渐近猜想。保罗·埃尔德什在《Matematikai Lapok》记载零密度所对应的极限猜想。他与罗纳德·格雷厄姆讨论了更广的密度和增长问题。托马斯·布卢姆编录了后来的问法。",
+      "motivation": "麦克马洪的贪心规则不断选出新的整数。首项取一便确定一条数列，本题考察这些项在正整数中所占的比例是否趋于零。",
+      "statement": "这个数列的项所组成的集合的自然密度为零吗？等价地，下面的极限成立吗？\n\n$$\\lim_{k\\to\\infty}\\frac{a_k}{k}=+\\infty$$",
+      "title": "从一开始的麦克马洪贪心数列的自然密度为零吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-034020-27B6-MacMahonGreedySequenceStartingAtOneHasZeroDensity",
+  "review_scope": {
+    "boundary_cases": "允许单项段及截止到当前项的段。逆序端点给空段，和零自然由候选的严格正性排除。零索引处的值对 atTop 无影响。",
+    "correspondence": {
+      "conclusion": "Tendsto 的两个 atTop 分别作用于自然数索引与实数商。对每个实数界，商在充分大的索引处都至少达到该界。否证需有一个实数界，使任意远处仍出现小于该界的商。",
+      "correspondence": "计数 N(x) 在 a_n≤x<a_(n+1) 恰为 n，N(x)/x≤n/a_n 且在 x=a_n 达到。故零密度等价于 n/a_n→0，亦等价于 a_n/n→+∞。索引换位引入的正乘因子趋于一。",
+      "definitions": "Lean 从零编号，A(j) 对应 a_(j+1)。每步取大于当前项、未由任何已出现非空连续段表示的最小自然数。",
+      "hypotheses": "闭合命题量化 A:ℕ→ℕ，要求 A 0=1、严格递增，并在每个自然数索引要求其后继满足同一贪心规则。求和端点在候选 m 的谓词内约束到当前前缀。",
+      "reviewer": "site-review-wbi_qKCOABiwCOg4zUjNJ-dqMK_v1pWZ7ccUPhPlvJo",
+      "scope": "本条固定首项为一并审查零自然密度。E359 的第二个极限、一般首项的密度、放宽贪心后的数列和 Andrews 的精确渐近均为不同问题。",
+      "source_statement": "保罗·埃尔德什署名的期刊印本第 9 页将 m_n/n 趋于正无穷列在较弱猜想式（2）的首位。2025-12-28 固定 E359 正文第二段以首项为一复述同一问句。https://real-j.mtak.hu/9378/1/MTA_MatematikaiLapok_1978-1982.pdf#page=11 https://www.erdosproblems.com/359#neutral"
+    },
+    "dependencies": "目标只导入 Mathlib。Formal Conjectures 的固定定义和命题提供对照声明，正向结论由 parts.i 给出，证明体是 sorry。本站验收依赖同一固定提交的必需 CI 与同次运行产物。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/359.lean#L34-L44",
+    "domains": "A、步号、候选及端点都是自然数。首项和严格递增给出正整数值。参与极限时将项与索引转成实数再作除法。",
+    "nonvacuity": "每个有限前缀总和加一比当前项和每个段和都大。候选集合非空且有唯一最小元，逐步构造唯一无限序列。",
+    "preparer": "site-publication-9a6107179ad7f20fe0771ddd61c2bf21b2b47879",
+    "reviewer": "site-review-wbi_qKCOABiwCOg4zUjNJ-dqMK_v1pWZ7ccUPhPlvJo",
+    "source_sha256": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640",
+    "target_digest": "36a7567fb1239290c40fe7e376aae63e201b2d1b64ea6908943f1b2102ce82d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Matematikai Lapok, printed page 9, the first limit in equation (2). The later neutral wording appears in the opening paragraph of Erdős Problem 359.",
+    "path": "README.md",
+    "prior_credit": "Percy A. MacMahon introduced the sequence. George E. Andrews studied it and proposed a sharper asymptotic. Paul Erdős explicitly stated the first limit as a conjecture. Erdős and Ronald L. Graham recorded the broader density and growth questions in their 1980 monograph. Thomas F. Bloom compiled the later wording in Erdős Problem 359.",
+    "revision": "9a6107179ad7f20fe0771ddd61c2bf21b2b47879",
+    "sha256": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640"
+  },
+  "source_digest": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640",
+  "sources": {
+    "README.md": {
+      "sha256": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (A : ℕ → ℕ),\n  (A 0 = 1 ∧ StrictMono A ∧\n    ∀ j : ℕ, IsLeast\n      {m : ℕ | A j < m ∧\n        ∀ a b : ℕ, Finset.Icc a b ⊆ Finset.Iic j →\n          m ≠ Finset.sum (Finset.Icc a b) A}\n      (A (j + 1))) →\n  Filter.Tendsto (fun k : ℕ => (A k : ℝ) / (k : ℝ)) Filter.atTop Filter.atTop\n)\n",
+    "state": "preparing",
+    "target_digest": "36a7567fb1239290c40fe7e376aae63e201b2d1b64ea6908943f1b2102ce82d8"
+  },
+  "target_id": "proposition"
+}
