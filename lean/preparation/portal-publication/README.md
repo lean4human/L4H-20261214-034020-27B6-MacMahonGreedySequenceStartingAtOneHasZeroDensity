@@ -16,7 +16,7 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source or original work
 
-    Thomas F. Bloom, Erdős Problem 359, first limit for the sequence starting at one. Erdős and Graham’s 1980 monograph asks about the density on printed page 59.
+    Paul Erdős, Matematikai Lapok, volume 30, printed page 9, first limit in equation (2). The same limit appears in the Erdős Problems entry for the sequence starting at one.
 
 ## Definitions and assumptions
 
@@ -24,13 +24,13 @@ The portal freezes the statement below and registers the exact [Lean target](../
 
 ## Source attribution
 
-Authors: Thomas F. Bloom
+Authors: Paul Erdős
 
-Location: Erdős Problem 359, opening paragraph on the sequence starting at one, first limit.
+Location: Matematikai Lapok, printed page 9, the first limit in equation (2). The later neutral wording appears in the opening paragraph of Erdős Problem 359.
 
-Percy A. MacMahon introduced the sequence. George E. Andrews studied it in 1975. Paul Erdős and Ronald L. Graham recorded the density and growth questions in their 1980 monograph.
+Percy A. MacMahon introduced the sequence. George E. Andrews studied it and proposed a sharper asymptotic. Paul Erdős explicitly stated the first limit as a conjecture. Erdős and Ronald L. Graham recorded the broader density and growth questions in their 1980 monograph. Thomas F. Bloom compiled the later wording in Erdős Problem 359.
 
-Previous manuscript commit: `ed229eefea9063db24d7f17066c0f41512b84e82`
+Previous manuscript commit: `7c1501fa0c6dd7ab2428cf7e294f6e10dc38484b`
 
 ## 中文题名
 
@@ -48,4 +48,4 @@ $$\lim_{k\to\infty}\frac{a_k}{k}=+\infty$$
 
 ## 中文来源说明
 
-托马斯·布卢姆编录的 Erdős 问题 359，首项为一时的第一个极限。埃尔德什和格雷厄姆的 1980 年专著在印本第 59 页提出密度问题。
+保罗·埃尔德什，《Matematikai Lapok》第 30 卷，印本第 9 页式（2）的第一个极限。Erdős 问题 359 复述了首项为一时的同一极限。
