@@ -15,14 +15,14 @@
       "state": "preparing",
       "target_digest": "36a7567fb1239290c40fe7e376aae63e201b2d1b64ea6908943f1b2102ce82d8",
       "source": {
-        "revision": "7c1501fa0c6dd7ab2428cf7e294f6e10dc38484b",
+        "revision": "9a6107179ad7f20fe0771ddd61c2bf21b2b47879",
         "path": "README.md",
-        "sha256": "24da46d961ac252618aa3cb2f262ce07171a85cfc45552ad9c34f7c341f97369",
+        "sha256": "fc979dec55175b9815ea267b26d162950be213475b5a802b01010c3070e3e640",
         "authors": [
-          "Thomas F. Bloom"
+          "Paul Erdős"
         ],
-        "locator": "Erdős Problem 359, opening paragraph on the sequence starting at one, first limit.",
-        "prior_credit": "Percy A. MacMahon introduced the sequence. George E. Andrews studied it in 1975. Paul Erdős and Ronald L. Graham recorded the density and growth questions in their 1980 monograph."
+        "locator": "Matematikai Lapok, printed page 9, the first limit in equation (2). The later neutral wording appears in the opening paragraph of Erdős Problem 359.",
+        "prior_credit": "Percy A. MacMahon introduced the sequence. George E. Andrews studied it and proposed a sharper asymptotic. Paul Erdős explicitly stated the first limit as a conjecture. Erdős and Ronald L. Graham recorded the broader density and growth questions in their 1980 monograph. Thomas F. Bloom compiled the later wording in Erdős Problem 359."
       },
       "reading": {
         "en": {
